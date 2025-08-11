@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tres en Raya</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Tres en Raya</h1>
+        
+        <!-- Modal de selección de modo -->
+        <div id="modeModal" class="modal">
+            <div class="modal-content">
+                <h2>Selecciona el modo de juego</h2>
+                <button id="twoPlayerBtn" class="mode-btn">Dos Jugadores</button>
+                <button id="computerBtn" class="mode-btn">Contra Computadora</button>
+            </div>
+        </div>
+
+        <!-- Modal de selección de símbolo -->
+        <div id="symbolModal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Elige tu símbolo</h2>
+                <button id="chooseXBtn" class="symbol-btn">Jugar como X</button>
+                <button id="chooseOBtn" class="symbol-btn">Jugar como O</button>
+            </div>
+        </div>
+
+        <!-- Información del juego -->
+        <div class="game-info">
+            <div class="turn-display" id="turnDisplay">Turno del jugador X</div>
+            <div class="score-board">
+                <div class="score-item">
+                    <span class="player-x">X</span>
+                    <span id="scoreX">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="player-o">O</span>
+                    <span id="scoreO">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tablero del juego -->
+        <div class="game-board" id="gameBoard">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+        </div>
+
+        <!-- Botones de control -->
+        <div class="controls">
+            <button id="newGameBtn" class="control-btn">Jugar de Nuevo</button>
+            <button id="resetScoreBtn" class="control-btn">Reiniciar Puntuación</button>
+        </div>
+
+        <!-- Modal de resultado -->
+        <div id="resultModal" class="modal hidden">
+            <div class="modal-content">
+                <h2 id="resultTitle"></h2>
+                <p id="resultMessage"></p>
+                <button id="continueBtn" class="control-btn">Continuar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
