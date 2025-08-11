@@ -84,12 +84,19 @@ class TicTacToe {
         
         // Si es contra computadora y la computadora empieza
         if (this.gameMode === 'computer' && this.humanSymbol === 'O') {
-            this.computerMove();
+            setTimeout(() => this.computerMove(), 500);
         }
     }
 
     makeMove(index) {
         if (!this.gameActive || this.board[index] !== '') return;
+
+        // Verificar que sea el turno del jugador correcto
+        if (this.gameMode === 'computer') {
+            if (this.currentPlayer !== this.humanSymbol) {
+                return; // No es el turno del humano
+            }
+        }
 
         this.board[index] = this.currentPlayer;
         this.updateCell(index);
@@ -102,18 +109,30 @@ class TicTacToe {
             this.switchPlayer();
             this.updateTurnDisplay();
             
-            // Si es contra computadora, hacer movimiento de la IA
-            if (this.gameMode === 'computer' && this.gameActive) {
+            // Si es contra computadora y ahora es el turno de la computadora
+            if (this.gameMode === 'computer' && this.gameActive && this.currentPlayer !== this.humanSymbol) {
                 setTimeout(() => this.computerMove(), 500);
             }
         }
     }
 
     computerMove() {
-        if (!this.gameActive) return;
+        if (!this.gameActive || this.currentPlayer === this.humanSymbol) return;
 
         let move = this.findBestMove();
-        this.makeMove(move);
+        if (move !== null && this.board[move] === '') {
+            this.board[move] = this.currentPlayer;
+            this.updateCell(move);
+            
+            if (this.checkWin()) {
+                this.handleWin();
+            } else if (this.checkDraw()) {
+                this.handleDraw();
+            } else {
+                this.switchPlayer();
+                this.updateTurnDisplay();
+            }
+        }
     }
 
     findBestMove() {
@@ -121,7 +140,7 @@ class TicTacToe {
         for (let i = 0; i < 9; i++) {
             if (this.board[i] === '') {
                 this.board[i] = this.getComputerSymbol();
-                if (this.checkWin()) {
+                if (this.checkWinWithoutHighlight()) { // Usar la nueva función
                     this.board[i] = '';
                     return i;
                 }
@@ -133,7 +152,7 @@ class TicTacToe {
         for (let i = 0; i < 9; i++) {
             if (this.board[i] === '') {
                 this.board[i] = this.getHumanSymbol();
-                if (this.checkWin()) {
+                if (this.checkWinWithoutHighlight()) { // Usar la nueva función
                     this.board[i] = '';
                     return i;
                 }
@@ -149,7 +168,7 @@ class TicTacToe {
             }
         }
 
-        return 0;
+        return null;
     }
 
     getComputerSymbol() {
@@ -176,6 +195,7 @@ class TicTacToe {
         for (let pattern of winPatterns) {
             const [a, b, c] = pattern;
             if (this.board[a] && this.board[a] === this.board[b] && this.board[a] === this.board[c]) {
+                // Solo resaltar las celdas ganadoras cuando hay una victoria real
                 this.highlightWinningCells(pattern);
                 return true;
             }
@@ -183,7 +203,30 @@ class TicTacToe {
         return false;
     }
 
+    // Función para verificar victorias sin resaltar celdas (usada para la IA)
+    checkWinWithoutHighlight() {
+        const winPatterns = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8], // Filas
+            [0, 3, 6], [1, 4, 7], [2, 5, 8], // Columnas
+            [0, 4, 8], [2, 4, 6] // Diagonales
+        ];
+
+        for (let pattern of winPatterns) {
+            const [a, b, c] = pattern;
+            if (this.board[a] && this.board[a] === this.board[b] && this.board[a] === this.board[c]) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     highlightWinningCells(pattern) {
+        // Limpiar cualquier resaltado previo
+        document.querySelectorAll('.cell').forEach(cell => {
+            cell.classList.remove('winning');
+        });
+        
+        // Resaltar solo las celdas de la línea ganadora
         pattern.forEach(index => {
             document.querySelector(`[data-index="${index}"]`).classList.add('winning');
         });
